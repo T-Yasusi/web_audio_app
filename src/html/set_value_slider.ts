@@ -1,5 +1,4 @@
 import manager from '../web_audio/manager.ts'
-import { CHORUS_WET, REVERB_WET, CHORUS_DEPTH } from '../web_audio/parameters.ts'
 
 export default function set_value_slider(value :number, input: HTMLInputElement, slider: HTMLInputElement, scale = 10){
     input.min   = (0).toString();
