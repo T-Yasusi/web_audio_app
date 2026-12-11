@@ -35,5 +35,15 @@
 	"path": "midi/MorningWalk.mid",
 	"name": "Morning Walk",
 	"license": "CC0"
+    },
+    {
+	"path": "midi/blue_room_combo.mid",
+	"name": "Blue Room Combo",
+	"license": "CC0"
+    },
+    {
+	"path": "midi/blue_note_hard_bop.mid",
+	"name": "Blue Note Hard Bop",
+	"license": "CC0"
     }
 ]
