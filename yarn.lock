@@ -518,15 +518,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tsc@npm:^2.0.4":
-  version: 2.0.4
-  resolution: "tsc@npm:2.0.4"
-  bin:
-    tsc: bin/tsc
-  checksum: 10c0/4651d344891d995e62ab7ca64ce0a8597bbdc2d392886c9956d15caab4dc9bfe86e759d3385b3f97c49fb5294194a161d6812673e3f51e46357c82482f32c3ab
-  languageName: node
-  linkType: hard
-
 "typescript@npm:~6.0.2":
   version: 6.0.3
   resolution: "typescript@npm:6.0.3"
@@ -615,7 +606,6 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "web_audio_app@workspace:."
   dependencies:
-    tsc: "npm:^2.0.4"
     typescript: "npm:~6.0.2"
     vite: "npm:^8.3.0"
   languageName: unknown

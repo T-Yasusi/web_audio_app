@@ -28,7 +28,6 @@ const RAW_RUNTIME_STATE =
       [null, {\
         "packageLocation": "./",\
         "packageDependencies": [\
-          ["tsc", "npm:2.0.4"],\
           ["typescript", "patch:typescript@npm%3A6.0.3#optional!builtin<compat/typescript>::version=6.0.3&hash=5786d5"],\
           ["vite", "virtual:aae85061c354cf2a3b42a2ff266f27fad1fd0a3736434c4bac6f8c3d7797d6a48afb787f1efc18fa300d5fb44e2340e68df5fc92c3656205d3ed5d2c71700246#npm:8.3.4"],\
           ["web_audio_app", "workspace:."]\
@@ -579,15 +578,6 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
-    ["tsc", [\
-      ["npm:2.0.4", {\
-        "packageLocation": "../../../.yarn/berry/cache/tsc-npm-2.0.4-e331b066cb-10c0.zip/node_modules/tsc/",\
-        "packageDependencies": [\
-          ["tsc", "npm:2.0.4"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["typescript", [\
       ["patch:typescript@npm%3A6.0.3#optional!builtin<compat/typescript>::version=6.0.3&hash=5786d5", {\
         "packageLocation": "../../../.yarn/berry/cache/typescript-patch-bfb0cdd3b9-10c0.zip/node_modules/typescript/",\
@@ -680,7 +670,6 @@ const RAW_RUNTIME_STATE =
       ["workspace:.", {\
         "packageLocation": "./",\
         "packageDependencies": [\
-          ["tsc", "npm:2.0.4"],\
           ["typescript", "patch:typescript@npm%3A6.0.3#optional!builtin<compat/typescript>::version=6.0.3&hash=5786d5"],\
           ["vite", "virtual:aae85061c354cf2a3b42a2ff266f27fad1fd0a3736434c4bac6f8c3d7797d6a48afb787f1efc18fa300d5fb44e2340e68df5fc92c3656205d3ed5d2c71700246#npm:8.3.4"],\
           ["web_audio_app", "workspace:."]\
