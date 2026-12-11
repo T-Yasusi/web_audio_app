@@ -5,7 +5,8 @@ import './channel_table.ts'
 
 import createSVGElem from './createSVGElement.ts'
 import time_bar from './time_bar.ts'
-import get_is_draw from './get_is_draw.ts'
+import enabled_channels from '../../enabled_channels.ts'
+//import get_enable_channel from './get_enable_channel.ts'
 
 export default function draw_sequencer(){
     const e = document.getElementById('midi_file');
@@ -19,10 +20,10 @@ export default function draw_sequencer(){
     draw_frame();
     svg?.appendChild(time_bar);
 
-    const is_draw = get_is_draw();    
+//    const is_draw = get_enable_channel();    
     for( const event of midi_json.events ){
 	const note = event as Note;
-	if( is_draw[note.channel] ){
+	if( enabled_channels[note.channel] ){
 	    svg?.appendChild(createSVGElem('rect', { x: factorX * note.tick, y: factorY * (127 - 24 - note.midi_note),
 						     width: factorX * (note.endTick - note.tick), height: factorY,
 						     rx: 0.25 * factorX, ry: 0.25 * factorY,

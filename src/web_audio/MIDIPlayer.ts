@@ -1,11 +1,13 @@
 import type { MidiFile, Event, Note, MidiEvent, SysExEvent } from '../midi/types.ts'
 import type { Preset } from '../sf/types.ts'
+
+import enabled_channels from '../enabled_channels.ts'
+
 import Channel from './Channel.ts'
 import Reverb from './Reverb.ts'
 import Chorus from './Chorus.ts'
 import calc_time from './calc_time.ts'
 import is_system_reset from './is_system_reset.ts'
-
 import create_note from './create_note.ts'
 import type { ZoneVoice } from './create_note.ts'
 import { LEAD } from './parameters.ts'
@@ -67,6 +69,8 @@ class MIDIPlayer{
     apply_note(note: Note, start: number){
 	const preset = this.find_preset(note);
 	if( !preset ) return;
+	if( !enabled_channels[note.channel] ) return;
+	
 	const duration = calc_time(note.endTick, this.time_table) - start;
 	
         const t0 = start + this.base_offset - this.time_offset;

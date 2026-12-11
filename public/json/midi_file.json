@@ -30,5 +30,10 @@
 	"path": "midi/rock_intense_10411.mid",
 	"name": "rock_intense_10411",
 	"license": "CC0"
+    },
+    {
+	"path": "midi/MorningWalk.mid",
+	"name": "Morning Walk",
+	"license": "CC0"
     }
 ]

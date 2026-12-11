@@ -1,5 +1,5 @@
-import manager from './../web_audio/manager.ts'
-import play_midi from './../web_audio/play_midi.ts'
+import manager from './web_audio/manager.ts'
+import play_midi from './web_audio/play_midi.ts'
 
 let current_midi_id = -1, current_sf_id = -1;
 document.getElementById('play_midi')!.addEventListener('click', (e)=>{
