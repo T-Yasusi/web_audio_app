@@ -20,9 +20,19 @@
 	<h2>ファイル <input type="checkbox" id="disp_file_select" checked></h2>
 	<div id="file_select">
 	  <h3>SoundFontファイル</h3>
-	  <select id="sf_file"></select>
+	  <select id="sf_file"></select><br>
+	  <label>
+	    アップロード
+	    <input type="file" id="upload_sf" accept=".sf2">
+	  </label>
+	  
 	  <h3>MIDIファイル</h3>
-	  <select id="midi_file"></select>
+	  <select id="midi_file"></select><br>
+	  <label>
+	    アップロード
+	    <input type="file" id="upload_midi" accept=".mid">
+	  </label>
+	  
 	</div>
 	
 	<button id="play_midi" disabled>再生</button>

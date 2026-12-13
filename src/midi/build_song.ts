@@ -7,7 +7,7 @@ const DEFAULT_TEMPO = 500000;   // 120BPM (SMFの既定値)
 
 export default function build_song(json: MidiInfo) : MidiFile{
     if( json.format === 2 ) throw new Error('フォーマット2はサポートしていません');
-
+    
     // テンポは全トラックから集めて tick 順に並べる(通常は Track 0 にある)
     const tempos = json.tracks.flat()
         .filter((e: Event) => e.event === 'Meta' && e.type === 'Set Tempo')
