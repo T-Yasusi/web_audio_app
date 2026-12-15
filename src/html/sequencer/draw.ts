@@ -27,7 +27,8 @@ export default function draw_sequencer(){
 	    svg?.appendChild(createSVGElem('rect', { x: factorX * note.tick, y: factorY * (127 - 24 - note.midi_note),
 						     width: factorX * (note.endTick - note.tick), height: factorY,
 						     rx: 0.25 * factorX, ry: 0.25 * factorY,
-						     fill: 'cyan', stroke: 'blue', 'stroke-width': 1, fillOpacity: 0.5 }));    
+						     fill: 'cyan', stroke: 'blue', 'stroke-width': 1, fillOpacity: 0.5,
+						   }));    
 	}
     }
     

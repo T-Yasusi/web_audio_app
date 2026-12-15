@@ -3,17 +3,24 @@
 body {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    min-height: 100vh;
+    height: 100vh;
     margin: 0;
+    overflow: hidden;
+}
+
+main {
+    min-height: 0;
+    min-width: 0;
 }
 
 aside {
     background: gray;
     padding: 16px;
+    overflow-y: auto;
+    min-height: 0;
 }
 
-main { min-width: 0; }
-
+label { white-space: nowrap; }
 input[type="number"]{ width: 80px; }
 header { text-align: center; }
 table { margin: 0 auto; }
@@ -27,6 +34,9 @@ table { margin: 0 auto; }
     width: 5000px;
     height: 600px;
 }
+
+svg rect { cursor: pointer; }
+svg rect:hover { filter: brightness(5.0); }
 
 #tune_slider { width: 90%; }
 

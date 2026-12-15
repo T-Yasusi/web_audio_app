@@ -27,7 +27,7 @@ export default async function load_midi_file(){
 
     const [ keys, files ] = await myDB.loadMidi();
     for( let i = 0; i<keys.length; i++){
-	set_select(await files[i].arrayBuffer(), keys[i]);
+	set_select(await files[i].arrayBuffer(), keys[i] as string);
     }
     if( import.meta.env.DEV ) load_test_midi();   // 開発サーバーのときだけ、テスト用 MIDI を追加
 }

@@ -30,9 +30,12 @@ $ yarn run build    # TypeScript のコンパイルを含むビルド
 - [MIDI 1.0 Detailed Specification](https://midi.org/midi-1-0-detailed-specification)(MIDI Association)
 
 ### 実装済み
-- SoundFontパーサー `src/sf`に実装、sf3形式(MuseScoreの独自拡張)は未実装
-- SMF(Standard MIDI File)パーサー `src/midi`に実装
-- 基本的な演奏、`src/web_audio`に実装
+- SoundFontパーサ: `src/sf/`に実装、sf3形式(MuseScoreの独自拡張)は未実装
+- SMF(Standard MIDI File)パーサー `src/midi/`に実装
+- 基本的な演奏: `src/web_audio/`に実装
+- UI/UX: `src/html/`に実装
+  - SVGによる、シーケンサー:`src/html/sequencer/`に実装
+  - IndexedDBによるSoundFontとMIDIファイルの保存: `src/html/myDB.ts`に実装
 
 リバーブとコーラスは実装してるがそのパラメーターは実装独自の設計値による。
 

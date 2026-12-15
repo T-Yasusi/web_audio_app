@@ -21,8 +21,7 @@ function set_select(buffer: ArrayBuffer){
 }
 
 export default async function load_sf_file(){
-    const json = await fetch("json/sf_file.json").then(a => a.json()) as Array<{ path: string, licence: string, url: string }>;
-    console.log(json);
+    const json = await fetch("json/sf_file.json").then(a => a.json()) as Array<{ path: string, licence: string, url: string }>;    
     for( const sf_file of Object.values(json) ){
 	const response = await fetch(sf_file.path);
 	set_select(await response.arrayBuffer());
