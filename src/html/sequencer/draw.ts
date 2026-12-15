@@ -9,7 +9,6 @@ import time_bar from './time_bar.ts'
 import enabled_channels from '../../enabled_channels.ts'
 
 import calc_time from '../../web_audio/calc_time.ts'
-//import get_enable_channel from './get_enable_channel.ts'
 
 export default function draw_sequencer(){
     const [ midi_json, sf_file ] = manager.getMIDI_SF();
@@ -46,8 +45,6 @@ export default function draw_sequencer(){
 	    break;
 	}
     }
-	
-
     
     function draw_frame(){
 	let tick = 0;
@@ -106,5 +103,5 @@ function get_preset_info(note: Note, midi_json: MidiFile, sf_file: SFFile){
 	    if( data[0] === 0 ) bankID = data[1];
 	}
     }
-    return [ bankID, presetID, sf_file.presets[128*bankID + presetID].name ];		
+    return [ bankID, presetID, sf_file ? sf_file.presets[128*bankID + presetID].name : 'not found' ];		
 }

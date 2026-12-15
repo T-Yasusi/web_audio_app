@@ -2,24 +2,13 @@ import './style.css'
 
 import { CHORUS_WET, REVERB_WET, CHORUS_DEPTH } from './web_audio/parameters.ts'
 
-import load_sf_file from './html/load_sf_file.ts'
-import load_midi_file from './html/load_midi_file.ts'
-
-import set_checkbox_display from './html/set_checkbox_display.ts'
-import set_value_slider from './html/set_value_slider.ts'
-
 import './play_midi.ts'
-import './html/set_midi_info.ts'
+import './html/DOMContentLoaded.ts'
 import './html/set_tune_slider.ts'
+import './html/set_midi_info.ts'
 import './html/animate.ts'
 
-await Promise.all([
-    load_sf_file(),
-    load_midi_file()
-]);
-
-(document.getElementById('play_midi')! as HTMLButtonElement).disabled = false;
-
+import set_checkbox_display from './html/set_checkbox_display.ts'
 set_checkbox_display(document.getElementById('disp_audio_context') as HTMLInputElement,
 		     document.getElementById('audio_context') as HTMLElement, false);
 
@@ -38,6 +27,7 @@ set_checkbox_display(document.getElementById('disp_midi_info') as HTMLInputEleme
 set_checkbox_display(document.getElementById('disp_midi_channels') as HTMLInputElement,
 		     document.getElementById('midi_channels') as HTMLElement);
 
+import set_value_slider from './html/set_value_slider.ts'
 set_value_slider(0.3,
                  document.getElementById('volume') as HTMLInputElement,
                  document.getElementById('volume_slider') as HTMLInputElement, 1/0.3);
@@ -53,3 +43,16 @@ set_value_slider(CHORUS_DEPTH,
 set_value_slider(REVERB_WET,
                  document.getElementById('reverb-wet') as HTMLInputElement,
                  document.getElementById('reverb-wet-slider') as HTMLInputElement);
+
+import load_sf_file from './html/load_sf_file.ts'
+import load_midi_file from './html/load_midi_file.ts'
+
+Promise.all([
+    load_sf_file(),
+    load_midi_file()
+]).then(()=> {
+    (document.getElementById('play_midi')! as HTMLButtonElement).disabled = false;
+    document.getElementById('midi_file')!.dispatchEvent(new Event('change'));
+});
+
+
