@@ -84,6 +84,20 @@
     </aside>
     <div>
       <header>
+	<div id="note_info">
+	  チャンネル: <span class="input-like" id="note_ch"></span>
+	  音程: <span class="input-like" id="note_note"></span> <br>
+	  <table>
+	    <tr> <th> <th>スタート <th>ストップ </tr>
+	    <tr> <td>Tick <td><span id="note_start_tick"></span> <td><span id="note_end_tick"></span> </tr>
+	    <tr> <td>時間[s] <td><span id="note_start_time"></span> <td><span id="note_end_time"></span> </tr>
+	  </table>
+	  バンク: <span class="input-like" id="note_bank"></span>
+	  プリセット: <span class="input-like" id="note_preset"></span> <br>
+	  名前: <span id="note_preset_name"></span> 
+	  
+	</div>
+	
 	曲時間: <input readonly step="0.1" type="number" id="play_time" value="0"> /
 	<input readonly step="0.1" type="number" id="tune_duration"> [s] <br> <br>
 	<input id="tune_slider" type="range" min="0" max="1" step="0.001" value="0.0">

@@ -19,11 +19,16 @@ aside {
     overflow-y: auto;
     min-height: 0;
 }
+body > div {
+    overflow: auto;
+}
 
 label { white-space: nowrap; }
 input[type="number"]{ width: 80px; }
 header { text-align: center; }
 table { margin: 0 auto; }
+
+.note_info { width: 80px; }
 
 #svg-wrap {
     overflow: auto;
@@ -40,4 +45,14 @@ svg rect:hover { filter: brightness(5.0); }
 
 #tune_slider { width: 90%; }
 
-
+.input-like {
+    display: inline-block;
+    box-sizing: border-box;
+    min-width: 80px;
+    padding: 0px 2px;
+    border: 1px solid #767676;
+    border-radius: 2px;
+    background: white;
+    color: black;
+    font: inherit;
+}

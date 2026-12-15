@@ -33,6 +33,11 @@ class Manager {
 
     get finished(){ return this.player ? this.player.index >= this.player.events.length : false; }
     get onplaying(){ return this.player ? this.player.index <= this.player.events.length : false; }
+
+    getMIDI(): MidiFile { return manager.midi_files[Number((document.getElementById('midi_file') as HTMLInputElement).value)]; }
+    getSF(): SFFile { return manager.sf_files[Number((document.getElementById('sf_file') as HTMLInputElement).value)]; }
+    
+    getMIDI_SF(): [ MidiFile, SFFile ] { return [ this.getMIDI(), this.getSF() ]; }	
 }
 
 const manager = new Manager();
