@@ -92,10 +92,7 @@ class MIDIPlayer{
 	//	console.log('start :', start, ' Event :', event);
 	if( event.type === 'note' ) this.apply_note(event as Note, start);
 	else if( event.event === 'SysEx' && event.type === '240' ) this.apply_sysex(event as SysExEvent, at);
-	else if( event.type === 'programChange' ){
-	    console.log('program Change Call');
-	    this.program[(event as MidiEvent).channel] = (event as MidiEvent).data;
-	}
+	else if( event.type === 'programChange' ) this.program[(event as MidiEvent).channel] = (event as MidiEvent).data;
 	else if( event.type === 'channelPressure' )
 	    this.channels[(event as MidiEvent).channel].update_pressure(at, (event as MidiEvent).data as number);
 	else{
