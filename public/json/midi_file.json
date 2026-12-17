@@ -1,5 +1,20 @@
 [
     {
+	"path": "midi/funky_cutting_rock.mid",
+	"name": "Funky Cutting Rock",
+	"license": "CC0"
+    },
+    {
+	"path": "midi/cutting_rock.mid",
+	"name": "Cutting Rock",
+	"license": "CC0"
+    },
+    {
+	"path": "midi/cutting_guitar_rock.mid",
+	"name": "Cutting Guitar Rock",
+	"license": "CC0"
+    },
+    {
 	"path": "midi/EliteSyncopations.mid",
 	"name": "エリート・シンコペーションズ(ピアノ作品)",
 	"license": "public domain"

@@ -141,6 +141,9 @@ $ yarn run build    # TypeScript のコンパイルを含むビルド
 | Morning Walk                 | Claude  | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | 〇 |  |
 | Blue Room Combo              | ChatGPT | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | 〇 |  |
 | Blue Note Hard Bop           | Gemini  | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | 〇 |  |
+| Cutting Rock                 | Claude  | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | 〇 |  |
+| Funky Cutting Rock           | ChatGPT | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | 〇 |  |
+| Gutting Guitar Rock          | Gemini  | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | 〇 |  |
 | 交響曲第7番イ長調            | ベートーヴェン       | public domain | 〇   | [Mutopia Project](https://www.mutopiaproject.org) |
 | エリート・シンコペーションズ | スコット・ジョプリン | public domain | 〇   | [Mutopia Project](https://www.mutopiaproject.org) |
 | パイナップル・ラグ           | スコット・ジョプリン | public domain | 〇   | [Mutopia Project](https://www.mutopiaproject.org) |

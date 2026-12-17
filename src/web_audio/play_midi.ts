@@ -33,6 +33,7 @@ export default async function play_midi(midi_json: MidiFile, sf_json: SFFile) {
 	    manager.context.suspend();
 	    clearInterval(manager.timer);
 	    manager.timer = undefined;
+	    manager.reconstruct();
 	}
     }
 
