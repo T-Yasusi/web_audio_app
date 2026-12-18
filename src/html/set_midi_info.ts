@@ -2,7 +2,6 @@ import type { Note } from '../midi/types.ts'
 import calc_time from '../web_audio/calc_time.ts'
 import manager from '../web_audio/manager.ts'
 import draw_sequencer from './sequencer/draw.ts'
-import set_nnote from './sequencer/set_nnote.ts'
 
 document.getElementById('midi_file')!.addEventListener('change', (e) => {
     const midi_json = manager.midi_files[Number((e.target as HTMLInputElement).value)];
@@ -20,7 +19,12 @@ document.getElementById('midi_file')!.addEventListener('change', (e) => {
     (document.getElementById('tune_duration')! as HTMLInputElement).value = (Math.round(10*time)/10).toString();
     (document.getElementById('division')! as HTMLInputElement).value = midi_json.division.toString();
 
-    set_nnote();
+    for( let i = 0; i<16; i++ ){
+        const nnote = midi_json.events.filter(e => (e as Note).channel === i).length;
+        const elem = document.getElementById(`nnote-ch-${i}`);
+        (elem as HTMLElement).textContent = `ノート数:${nnote}`;
+	(elem?.parentNode as HTMLElement).style.display = nnote > 0 ? 'block': 'none';
+    }
     draw_sequencer();
 });
 

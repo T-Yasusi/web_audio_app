@@ -10,26 +10,9 @@ all_elem?.addEventListener('change', ()=> {
     if( (all_elem as HTMLInputElement).checked )
 	for( let i=0; i<16; i++ ) enabled_channels[i] = true;
 });
+all_elem?.addEventListener('change', draw_sequencer);
+
 all_elem?.dispatchEvent(new Event('change'));
 
-// window.addEventListener('DOMContentLoaded', ()=>{
-//     const elem = document.getElementById('draw-channel');
-//     const table = document.createElement('table');
-    
-//     elem?.appendChild(table);
-//     for( let i=0; i<16; i++ ){
-// 	const tr = document.createElement('tr');
-// 	tr.innerHTML = `<td>チャンネル ${i}<td id = "nnote-ch-${i}"><td><input type = "checkbox" id = "draw-${i}" checked>`
-// 	table.appendChild(tr);
-//     }
 
-//     for( let i=0; i<16; i++ ){
-// 	document.getElementById(`draw-${i}`)?.addEventListener('change', (e: Event) => {
-// 	    enabled_channels[i] = (e.target as HTMLInputElement).checked;
-// 	});
-// 	document.getElementById(`draw-${i}`)?.addEventListener('change', draw_sequencer);
-//     }    
-// });
-
-all_elem?.addEventListener('change', draw_sequencer);
 

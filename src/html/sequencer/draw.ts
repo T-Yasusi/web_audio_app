@@ -1,6 +1,6 @@
 import type { Note } from '../../midi/types.ts'
 import manager from '../../web_audio/manager.ts'
-import './channel_table.ts'
+// import './channel_table.ts'
 import createSVGElem from './createSVGElement.ts'
 // import time_bar from './time_bar.ts'
 import draw_note_info from './draw_note_info.ts'
@@ -15,6 +15,7 @@ const time_bar = createSVGElem('line', { x1: 0, x2: 0, y1:0, y2: 96*factorY, str
 
 export default function draw_sequencer(){
     const [ midi_json, sf_file ] = manager.getMIDI_SF();
+    if( !midi_json ) return;
     const max_tick = midi_json.events.reduce((v, a) => Math.max(a.tick, (a as Note).endTick ? (a as Note).endTick : 0, v), 0);
     const factorX = 0.1;
     

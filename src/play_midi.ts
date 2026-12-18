@@ -16,7 +16,7 @@ document.getElementById('play_midi')!.addEventListener('click', (e)=>{
 		manager.reconstruct();
 		context = manager.context;
 	    }		    
-	    play_midi(manager.midi_files[midi_id], manager.sf_files[sf_id])
+	    play_midi();
 	}
 	context.resume();
 	(e!.target as HTMLInputElement).innerHTML = '再生中';
