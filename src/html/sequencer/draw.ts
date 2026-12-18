@@ -1,17 +1,15 @@
 import type { Note } from '../../midi/types.ts'
 import manager from '../../web_audio/manager.ts'
-// import './channel_table.ts'
 import createSVGElem from './createSVGElement.ts'
-// import time_bar from './time_bar.ts'
 import draw_note_info from './draw_note_info.ts'
 
 import enabled_channels from '../../enabled_channels.ts'
-import calc_time from '../../web_audio/calc_time.ts'
+// import calc_time from '../../web_audio/calc_time.ts'
 
 const svg = document.getElementById('sequencer-svg');
 const height = parseFloat(window.getComputedStyle(svg as HTMLElement).height);
 const factorY = 0.96*height/120;
-const time_bar = createSVGElem('line', { x1: 0, x2: 0, y1:0, y2: 96*factorY, stroke: 'blue', 'stroke-width': 5});
+export const time_bar = createSVGElem('line', { x1: 0, x2: 0, y1:0, y2: 96*factorY, stroke: 'blue', 'stroke-width': 5});
 
 export default function draw_sequencer(){
     const [ midi_json, sf_file ] = manager.getMIDI_SF();
@@ -79,30 +77,3 @@ export default function draw_sequencer(){
     }
 }
 
-const set_x_at_time_bar = (x :number) =>{
-    const wrap = document.getElementById('svg-wrap');
-    time_bar.setAttribute('x1', (x).toString());
-    time_bar.setAttribute('x2', (x).toString())
-    wrap!.scrollLeft = x;
-
-}
-
-const animate = () => {
-    const player = manager.player;
-//    console.log("finished :", manager.finished);
-//    console.log("playing :", manager.onplaying);
-    if( manager.finished ){
-	const max_tick = player?.events.reduce((v, a) => Math.max(a.tick, (a as Note).endTick ? (a as Note).endTick : 0, v), 0);
-	set_x_at_time_bar(max_tick ? 0.1*max_tick : 0);
-    }
-    else if( !manager.onplaying ) set_x_at_time_bar(0);
-    else if( player && player.events[player.index] ){
-        const time = manager.context.currentTime + player.time_offset;
-        let tick = 0;
-        while( calc_time(tick, player.time_table) < time ) tick++;
-//      console.log(tick, max_tick, tick/max_tick);
-        set_x_at_time_bar(0.1*tick);
-    }
-    requestAnimationFrame(animate);
-}
-requestAnimationFrame(animate);
